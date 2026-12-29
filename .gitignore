@@ -9,6 +9,7 @@ test-results/
 # Local AI & internal planning files (excluded from GitHub)
 .agents/
 anti-slop/
+docs/
 AGENT.md
 AGENTS.md
 PROMPTS.md

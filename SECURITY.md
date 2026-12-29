@@ -1,22 +1,28 @@
-# Keamanan dan integritas data
+# Security Policy
 
-## Batas tanggung jawab
+## Trust Boundary
 
-Grid menangani presentasi dan validasi awal. Server memutuskan akses baca, hak edit, versi dan aturan bisnis. Aplikasi pemilik mengelola sesi serta retensi audit. Perubahan atribut DOM tidak boleh memberikan akses baru.
+FlexiGrid handles client-side presentation, formatting, and initial input validation. The host application and backend server remain the sole authority for authentication, row/field authorization, optimistic version checks, business rules, and audit logging. Modifying DOM attributes in the browser cannot grant write permissions.
 
-| Risiko | Kontrol yang harus diterapkan | Bukti |
-|---|---|---|
-| Konten aktif dalam data | Gunakan textContent atau value untuk teks, label dan pesan. Tidak ada editor HTML mentah. | Markup uji tampil literal dan tidak menghasilkan node baru. |
-| Field berbahaya | Terima hanya field terdaftar, milik objek sendiri. Tolak __proto__, prototype, constructor dan jalur bertingkat. | Konfigurasi ditolak sebelum mount. |
-| Perubahan tanpa hak | Server memeriksa identitas, cakupan organisasi, ID dan daftar field. Gunakan parameter binding untuk nilai dan pemetaan tetap untuk sort. | Uji negatif mock menghasilkan 403 tanpa mutasi. |
-| Data tertimpa | Bandingkan versi saat update atomik. Larang retry otomatis. | Dua draf dari versi sama menghasilkan satu sukses dan satu konflik. |
-| Kebocoran data | Jangan simpan row, draf, token atau pesan server mentah ke log, URL diagnosis atau localStorage. | Periksa console, storage dan fixture. |
-| Dependensi | Kunci versi lewat lockfile, periksa lisensi, skrip instalasi dan isi arsip npm. | Tinjauan paket sebelum rilis. |
+## Built-in Safeguards
 
-Untuk sesi cookie, pertahankan proteksi CSRF aplikasi. Jangan menonaktifkan verifikasi TLS atau membuka CORS secara global untuk menyelesaikan masalah integrasi. Jika pencarian memuat data sensitif, aplikasi harus menyesuaikan transport dan kebijakan pencatatan URL.
+| Threat | Control Implemented |
+|---|---|
+| Active content / XSS in data | All cell values, headers, banners, and conflict comparisons render exclusively via `textContent` or `.value`. No `innerHTML` or raw HTML editors are used for user data. |
+| Prototype pollution & unsafe paths | Column fields are restricted to flat own-property identifiers. `__proto__`, `prototype`, `constructor`, and nested paths are rejected before DOM mount. |
+| Dynamic code execution in formulas | The formula engine uses a dedicated recursive-descent parser with a fixed operator/function allowlist (`ROUND`, `MIN`, `MAX`, `ABS`, `IF`), static cycle detection, and a 200-step evaluation cap. `eval` and `new Function` are never used. |
+| CSV / Spreadsheet formula injection | Untrusted text values beginning with `=`, `+`, `-`, `@`, `\t`, or `\r` are prefixed with `'` during CSV export. |
+| Concurrent overwrite | Remote updates require explicit row `version` checks and never auto-retry failed `PATCH` requests. |
+| Data leakage | Grid internals do not persist rows, drafts, or credentials to `localStorage`, `sessionStorage`, or console logs. |
 
-Formula mendatang wajib menggunakan parser dengan daftar operasi terbatas, deteksi siklus dan batas evaluasi. Ekspor spreadsheet harus membedakan teks tak tepercaya dari formula yang sengaja dibuat. Jangan menjalankan kode dinamis dari isi sel.
+## Server-Side Requirements
 
-## Pelaporan
+When integrating with a backend (see `examples/laravel/`):
+- Always scope queries and mutations by tenant/organization and user policy before counting totals or returning conflict payloads.
+- Validate both field names (against a strict allowlist) and typed values on the server.
+- Perform version checks and increments inside an atomic database transaction.
+- Preserve CSRF protection for cookie-authenticated sessions.
 
-Jika menemukan masalah, buat reproduksi minimal dengan data sintetis. Laporkan secara privat kepada pemilik repository. Sebelum publikasi, tetapkan kanal pelaporan yang benar dan jangan menaruh token atau data produksi dalam issue.
+## Reporting a Vulnerability
+
+If you discover a security issue, please report it privately to the repository maintainer with a minimal reproduction using synthetic data. Do not include production credentials, tokens, or real user data in public issues.
