@@ -1,9 +1,24 @@
+<div align="center">
+
 # FlexiGrid
 
-[![CI](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml/badge.svg)](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Lightweight, zero-dependency, Excel-style editable data grid for vanilla HTML and Laravel Blade.**
 
-Lightweight, zero-dependency, Excel-style editable data grid written in strict TypeScript for vanilla HTML and Laravel Blade applications.
+[![CI](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml/badge.svg)](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-16A34A.svg)](#technical-stack--architecture)
+[![ESM Gzip](https://img.shields.io/badge/ESM%20Gzip-24.95%20KiB-0F172A.svg)](#measured-bundle-sizes--benchmark)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-3-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?logo=eslint&logoColor=white)
+![Laravel Blade](https://img.shields.io/badge/Laravel-Blade%20Ready-FF2D20?logo=laravel&logoColor=white)
+
+[Quick Start](#quick-start) · [Public API](#public-api) · [HTTP & Laravel](#http--laravel-blade-integration) · [Benchmarks](#measured-bundle-sizes--benchmark)
+
+</div>
 
 ## Overview
 
