@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlexiGrid 0.2 · Tambah/Hapus Baris, Reorder Kolom &amp; Impor Tabel HTML</title>
+  <link rel="stylesheet" href="../dist/flexigrid.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f8fafc;
+      color: #172033;
+    }
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav a {
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+    .demo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .action-bar button {
+      font-family: inherit;
+      font-size: 13px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid #1d4ed8;
+      border-radius: 4px;
+      background: #1d4ed8;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .legacy-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+    .legacy-table th,
+    .legacy-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+    }
+    .legacy-table th {
+      background: #f1f5f9;
+    }
+    .log-box {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 13px;
+      color: #475569;
+    }
+    footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <h1>FlexiGrid 0.2 · Demo Fitur Baru</h1>
+      <nav aria-label="Navigasi demo">
+        <a href="../index.html">Beranda</a>
+        <a href="./local.html">Demo Lokal</a>
+        <a href="./iife.html">Demo IIFE</a>
+        <a href="./api.html">Demo API</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="demo-block" aria-label="Tambah, hapus baris, dan reorder kolom">
+        <h2>1. Tambah baris, hapus baris dengan konfirmasi, resize &amp; drag urutan kolom</h2>
+        <p style="margin:0;color:#475569">Klik sel untuk langsung edit, tarik header kolom untuk memindahkan posisi kolom, tarik sisi kanan header untuk resize, atau gunakan tombol <strong>+ Tambah baris</strong> dan <strong>Hapus</strong>.</p>
+        <div id="v02-grid"></div>
+        <div id="v02-log" class="log-box" role="status" aria-live="polite">Siap digunakan.</div>
+      </section>
+
+      <section class="demo-block" aria-label="Impor tabel HTML lama">
+        <h2>2. Impor tabel HTML biasa via <code>FlexiGrid.fromTable()</code></h2>
+        <div class="action-bar">
+          <button type="button" id="btn-convert-table">Ubah tabel HTML di bawah jadi FlexiGrid</button>
+        </div>
+        <table id="legacy-html-table" class="legacy-table">
+          <caption>Daftar cabang gudang</caption>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Kota</th>
+              <th>Penanggung jawab</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GDG-01</td>
+              <td>Jakarta</td>
+              <td>Rina</td>
+            </tr>
+            <tr>
+              <td>GDG-02</td>
+              <td>Bandung</td>
+              <td>Budi</td>
+            </tr>
+            <tr>
+              <td>GDG-03</td>
+              <td>Surabaya</td>
+              <td>Sari</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      FlexiGrid 0.2 · Tambah/hapus baris, reorder kolom, dan impor tabel HTML sederhana.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { FlexiGrid } from '../dist/flexigrid.js'
+
+    const logEl = document.getElementById('v02-log')
+    const grid = new FlexiGrid('#v02-grid', {
+      label: 'Daftar produk (0.2)',
+      theme: 'light',
+      allowAdd: true,
+      allowDelete: true,
+      columns: [
+        { field: 'id', title: 'Kode', type: 'text' },
+        { field: 'name', title: 'Nama produk', type: 'text', editable: true, required: true },
+        { field: 'price', title: 'Harga satuan', type: 'currency', currency: 'IDR', editable: true, min: 0 },
+        { field: 'qty', title: 'Jumlah', type: 'number', editable: true, min: 0, required: true },
+        { field: 'status', title: 'Status', type: 'select', editable: true, options: ['Tersedia', 'Terbatas'] },
+        { field: 'active', title: 'Aktif', type: 'checkbox', editable: true, required: true },
+      ],
+      data: [
+        { id: 'P-01', name: 'Kertas A4', price: 65000, qty: 10, status: 'Tersedia', active: true },
+        { id: 'P-02', name: 'Tinta hitam', price: 120000, qty: 4, status: 'Terbatas', active: true },
+      ],
+    })
+
+    grid.on('change', ({ id, field, previous, value }) => {
+      logEl.textContent = `Diubah: ${id}.${field} (${String(previous)} -> ${String(value)})`
+    })
+    grid.on('add', ({ row }) => {
+      logEl.textContent = `Baris ditambahkan: ${row.id}`
+    })
+    grid.on('delete', ({ id }) => {
+      logEl.textContent = `Baris dihapus: ${id}`
+    })
+
+    const convertBtn = document.getElementById('btn-convert-table')
+    convertBtn.addEventListener('click', () => {
+      const table = document.getElementById('legacy-html-table')
+      if (!table) return
+      FlexiGrid.fromTable(table, {
+        theme: 'light',
+        allowAdd: true,
+        allowDelete: true,
+      })
+      convertBtn.disabled = true
+      convertBtn.textContent = 'Tabel HTML sudah diubah menjadi FlexiGrid'
+    })
+  </script>
+</body>
+</html>

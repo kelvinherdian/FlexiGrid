@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlexiGrid 0.3 · Seleksi Rentang, Copy/Paste Excel &amp; Ekspor CSV</title>
+  <link rel="stylesheet" href="../dist/flexigrid.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f8fafc;
+      color: #172033;
+    }
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    h2 { margin: 0 0 6px; font-size: 15px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: #1d4ed8; font-weight: 500; }
+    .paste-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    .paste-panel textarea {
+      width: 100%;
+      min-height: 70px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .paste-panel button {
+      align-self: flex-start;
+      font-family: inherit;
+      font-size: 13px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid #1d4ed8;
+      border-radius: 4px;
+      background: #1d4ed8;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <h1>FlexiGrid 0.3 · Copy/Paste Excel &amp; Ekspor CSV</h1>
+      <nav aria-label="Navigasi demo">
+        <a href="../index.html">Beranda</a>
+        <a href="./local.html">Demo Lokal</a>
+        <a href="./v02.html">Demo 0.2</a>
+        <a href="./api.html">Demo API</a>
+      </nav>
+    </header>
+
+    <main>
+      <div id="v03-grid"></div>
+
+      <section class="paste-panel" aria-label="Uji tempel data Excel TSV" style="margin-top:16px">
+        <h2>Uji tempel dari Excel / Google Sheets (TSV)</h2>
+        <p style="margin:0;color:#475569">
+          Tahan <strong>Shift + Klik</strong> atau <strong>Shift + Panah</strong> untuk memilih rentang sel lalu tekan <strong>Ctrl+C</strong>.
+          Atau klik sel awal (misalnya Nama produk baris 1) lalu tekan <strong>Ctrl+V</strong>, atau klik tombol di bawah untuk menguji tempel massal + <strong>Ctrl+Z</strong> untuk Undo sekaligus.
+        </p>
+        <textarea id="tsv-sample" aria-label="Contoh data TSV Excel">Kertas F4	72000	18
+Tinta warna	145000	9</textarea>
+        <button type="button" id="btn-paste-sample">Tempel contoh TSV ke posisi fokus</button>
+      </section>
+    </main>
+
+    <footer>
+      FlexiGrid 0.3 · Seleksi rentang, Copy/Paste TSV Excel dengan validasi &amp; batch Undo, serta Ekspor CSV aman dari formula injection.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { FlexiGrid } from '../dist/flexigrid.js'
+
+    const grid = new FlexiGrid('#v03-grid', {
+      label: 'Daftar produk (0.3)',
+      theme: 'light',
+      allowAdd: true,
+      allowDelete: true,
+      allowExport: true,
+      columns: [
+        { field: 'id', title: 'Kode', type: 'text' },
+        { field: 'name', title: 'Nama produk', type: 'text', editable: true, required: true },
+        { field: 'price', title: 'Harga satuan', type: 'currency', currency: 'IDR', editable: true, min: 0 },
+        { field: 'qty', title: 'Jumlah', type: 'number', editable: true, min: 0, required: true },
+        { field: 'status', title: 'Status', type: 'select', editable: true, options: ['Tersedia', 'Terbatas'] },
+        { field: 'active', title: 'Aktif', type: 'checkbox', editable: true, required: true },
+      ],
+      data: [
+        { id: 'P-01', name: 'Kertas A4', price: 65000, qty: 10, status: 'Tersedia', active: true },
+        { id: 'P-02', name: 'Tinta hitam', price: 120000, qty: 4, status: 'Terbatas', active: true },
+        { id: 'P-03', name: 'Amplop cokelat', price: 25000, qty: 30, status: 'Tersedia', active: true },
+      ],
+    })
+
+    const pasteBtn = document.getElementById('btn-paste-sample')
+    const sampleBox = document.getElementById('tsv-sample')
+    pasteBtn.addEventListener('click', () => {
+      // Focus P-01 name cell first if nothing specific selected
+      grid.pasteTsv(sampleBox.value)
+    })
+
+    window.__v03Grid = grid
+  </script>
+</body>
+</html>

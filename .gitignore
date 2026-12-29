@@ -1,0 +1,17 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.tgz
+.env
+.env.*
+
+# Local AI & internal planning files (excluded from GitHub)
+.agents/
+anti-slop/
+AGENT.md
+AGENTS.md
+PROMPTS.md
+PRD.md
+DESIGN.md
+TASKS.md

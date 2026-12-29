@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar produk · Mode API tiruan · FlexiGrid</title>
+  <link rel="stylesheet" href="../dist/flexigrid.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      background: #f8fafc;
+      color: #172033;
+    }
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+    }
+    nav a {
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+    .sim-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sim-field label {
+      font-size: 12px;
+      color: #475569;
+    }
+    .sim-panel select,
+    .sim-panel input,
+    .sim-panel button {
+      font-family: inherit;
+      font-size: 13px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #172033;
+      cursor: pointer;
+    }
+    .log-box {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 13px;
+      color: #475569;
+    }
+    footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <h1>Daftar produk</h1>
+      <nav aria-label="Navigasi demo">
+        <a href="../index.html">Beranda</a>
+        <a href="./local.html">Demo Lokal</a>
+        <a href="./iife.html">Demo IIFE</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="sim-panel" role="region" aria-label="Kontrol server tiruan">
+        <div class="sim-field">
+          <label for="sim-latency">Latensi (ms)</label>
+          <input id="sim-latency" type="number" min="0" max="5000" step="50" value="150">
+        </div>
+        <div class="sim-field">
+          <label for="sim-fault">Simulasi respons server</label>
+          <select id="sim-fault">
+            <option value="none">Normal (200 OK)</option>
+            <option value="422">422 Validasi server</option>
+            <option value="409">409 Konflik versi</option>
+            <option value="403">403 Izin ditolak</option>
+            <option value="404">404 Baris hilang</option>
+            <option value="500">500 Error server</option>
+            <option value="timeout-after-commit">Timeout sesudah server menyimpan</option>
+            <option value="load-error">Gagal memuat daftar (GET)</option>
+          </select>
+        </div>
+        <button type="button" id="btn-second-session">Sesi kedua ubah P-01 qty ke 15</button>
+        <button type="button" id="btn-reset-server">Reset data server tiruan</button>
+      </div>
+
+      <div id="api-products"></div>
+
+      <div id="api-log" class="log-box" role="status" aria-live="polite">
+        Server tiruan aktif secara lokal (tanpa panggilan API eksternal).
+      </div>
+    </main>
+
+    <footer>
+      Demo API memakai server tiruan di memori browser sesuai docs/INTEGRATION.md.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { FlexiGrid } from '../dist/flexigrid.js'
+    import { createMockApiServer } from './mock-api.ts'
+
+    const mock = createMockApiServer()
+    const logEl = document.getElementById('api-log')
+    const latencyInput = document.getElementById('sim-latency')
+    const faultSelect = document.getElementById('sim-fault')
+    const secondSessionBtn = document.getElementById('btn-second-session')
+    const resetServerBtn = document.getElementById('btn-reset-server')
+
+    const grid = new FlexiGrid('#api-products', {
+      label: 'Daftar produk',
+      theme: 'light',
+      columns: [
+        { field: 'id', title: 'Kode', type: 'text' },
+        { field: 'name', title: 'Nama produk', type: 'text', editable: true, required: true },
+        { field: 'price', title: 'Harga satuan', type: 'currency', currency: 'IDR', editable: true, min: 0 },
+        { field: 'qty', title: 'Jumlah', type: 'number', editable: true, min: 0, required: true },
+        { field: 'status', title: 'Status', type: 'select', editable: true, options: ['Tersedia', 'Terbatas'] },
+        { field: 'active', title: 'Aktif', type: 'checkbox', editable: true, required: true },
+      ],
+      adapter: mock.adapter,
+    })
+
+    grid.on('change', ({ id, field, previous, value }) => {
+      logEl.textContent = `Tersimpan ke server tiruan: ${id}.${field} (${String(previous)} -> ${String(value)})`
+    })
+
+    grid.on('error', ({ code, message }) => {
+      logEl.textContent = `Error [${code}]: ${message}`
+    })
+
+    latencyInput.addEventListener('change', () => {
+      mock.setLatencyMs(Number(latencyInput.value) || 0)
+    })
+
+    faultSelect.addEventListener('change', () => {
+      mock.setFaultMode(faultSelect.value)
+      logEl.textContent = `Mode simulasi server: ${faultSelect.value}`
+    })
+
+    secondSessionBtn.addEventListener('click', () => {
+      const updated = mock.simulateSecondSessionUpdate('P-01', 'qty', 15)
+      if (updated) {
+        logEl.textContent = `Sesi kedua memperbarui P-01 ke versi ${updated.version} (qty = 15). Coba edit P-01 di tabel untuk melihat dialog konflik.`
+      }
+    })
+
+    resetServerBtn.addEventListener('click', () => {
+      mock.resetServer()
+      faultSelect.value = 'none'
+      grid.reload().catch(() => {})
+      logEl.textContent = 'Data server tiruan dikembalikan ke kondisi awal (versi 7).'
+    })
+  </script>
+</body>
+</html>

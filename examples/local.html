@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar produk · Mode lokal (ESM) · FlexiGrid</title>
+  <link rel="stylesheet" href="../dist/flexigrid.css">
+  <style>
+    :root {
+      --demo-bg: #f8fafc;
+      --demo-surface: #ffffff;
+      --demo-text: #172033;
+      --demo-muted: #475569;
+      --demo-line: #cbd5e1;
+      --demo-focus: #1d4ed8;
+    }
+    html[data-page-theme="dark"] {
+      --demo-bg: #0b1120;
+      --demo-surface: #111827;
+      --demo-text: #f8fafc;
+      --demo-muted: #cbd5e1;
+      --demo-line: #334155;
+      --demo-focus: #93c5fd;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--demo-bg);
+      color: var(--demo-text);
+    }
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--demo-line);
+      padding-bottom: 12px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .page-nav a {
+      color: var(--demo-focus);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--demo-line);
+      border-radius: 6px;
+      background: var(--demo-surface);
+    }
+    .controls-bar button,
+    .controls-bar select {
+      font-family: inherit;
+      font-size: 13px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid var(--demo-line);
+      border-radius: 4px;
+      background: var(--demo-surface);
+      color: var(--demo-text);
+      cursor: pointer;
+    }
+    .controls-bar button:focus-visible,
+    .controls-bar select:focus-visible,
+    .page-nav a:focus-visible {
+      outline: 2px solid var(--demo-focus);
+      outline-offset: 2px;
+    }
+    .demo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .demo-section h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .log-box {
+      padding: 10px 12px;
+      border: 1px solid var(--demo-line);
+      border-radius: 6px;
+      background: var(--demo-surface);
+      font-size: 13px;
+      color: var(--demo-muted);
+      min-height: 44px;
+    }
+    .page-footer {
+      border-top: 1px solid var(--demo-line);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--demo-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <h1>Daftar produk</h1>
+      <nav class="page-nav" aria-label="Navigasi demo">
+        <a href="../index.html">Beranda</a>
+        <a href="./iife.html">Demo IIFE</a>
+        <a href="./api.html">Demo API</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="controls-bar" role="region" aria-label="Kontrol demo lokal">
+        <label for="theme-select">Tema:</label>
+        <select id="theme-select">
+          <option value="light" selected>Terang</option>
+          <option value="dark">Gelap</option>
+          <option value="auto">Auto</option>
+        </select>
+        <button type="button" id="btn-destroy">Destroy grid utama</button>
+        <button type="button" id="btn-remount">Mount ulang grid utama</button>
+      </div>
+
+      <section class="demo-section" aria-label="Grid produk utama">
+        <h2>Instance 1: Produk kantor</h2>
+        <div id="products"></div>
+      </section>
+
+      <section class="demo-section" aria-label="Grid produk sekunder">
+        <h2>Instance 2: Uji tanggal, nol, false, null, dan teks panjang</h2>
+        <div id="secondary-products"></div>
+      </section>
+
+      <section class="demo-section" aria-label="Ringkasan event">
+        <h2>Catatan event instance</h2>
+        <div id="event-log" class="log-box" role="status" aria-live="polite">
+          Belum ada perubahan.
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      FlexiGrid 0.1 · Mode lokal menggunakan hasil build ESM lokal tanpa koneksi eksternal.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { FlexiGrid } from '../dist/flexigrid.js'
+
+    const primaryColumns = [
+      { field: 'id', title: 'Kode', type: 'text' },
+      { field: 'name', title: 'Nama produk', type: 'text', editable: true, required: true },
+      { field: 'price', title: 'Harga satuan', type: 'currency', currency: 'IDR', editable: true, min: 0 },
+      { field: 'qty', title: 'Jumlah', type: 'number', editable: true, min: 0, required: true },
+      { field: 'status', title: 'Status', type: 'select', editable: true, options: ['Tersedia', 'Terbatas'] },
+      { field: 'active', title: 'Aktif', type: 'checkbox', editable: true, required: true },
+    ]
+
+    const primaryData = [
+      { id: 'P-01', name: 'Kertas A4', price: 65000, qty: 10, status: 'Tersedia', active: true },
+      { id: 'P-02', name: 'Tinta hitam', price: 120000, qty: 4, status: 'Terbatas', active: true },
+    ]
+
+    const secondaryColumns = [
+      { field: 'id', title: 'Kode', type: 'text' },
+      { field: 'name', title: 'Nama item', type: 'text', editable: true, required: true },
+      { field: 'restockDate', title: 'Tanggal restok', type: 'date', editable: true },
+      { field: 'qty', title: 'Jumlah', type: 'number', editable: true, min: 0, required: true },
+      { field: 'active', title: 'Aktif', type: 'checkbox', editable: true, required: true },
+    ]
+
+    const secondaryData = [
+      {
+        id: 'S-01',
+        name: 'Map plastik bening ukuran folio dengan pengunci kancing tahan air untuk arsip gudang',
+        restockDate: '2024-02-29',
+        qty: 0,
+        active: false,
+      },
+      {
+        id: 'S-02',
+        name: 'Label barcode termal',
+        restockDate: null,
+        qty: 25,
+        active: true,
+      },
+    ]
+
+    const logEl = document.getElementById('event-log')
+    const themeSelect = document.getElementById('theme-select')
+    const destroyBtn = document.getElementById('btn-destroy')
+    const remountBtn = document.getElementById('btn-remount')
+
+    let primaryGrid = null
+    let secondaryGrid = null
+    let currentTheme = 'light'
+
+    function logEvent(text) {
+      logEl.textContent = text
+    }
+
+    function mountPrimary(theme) {
+      if (primaryGrid) {
+        primaryGrid.destroy()
+      }
+      primaryGrid = new FlexiGrid('#products', {
+        label: 'Daftar produk',
+        theme,
+        columns: primaryColumns,
+        data: primaryData,
+      })
+      primaryGrid.on('change', ({ id, field, previous, value }) => {
+        logEvent(`Instance 1 diubah: ${id}.${field} (${String(previous)} -> ${String(value)})`)
+      })
+    }
+
+    function mountSecondary(theme) {
+      if (secondaryGrid) {
+        secondaryGrid.destroy()
+      }
+      secondaryGrid = new FlexiGrid('#secondary-products', {
+        label: 'Daftar arsip stok',
+        theme,
+        columns: secondaryColumns,
+        data: secondaryData,
+      })
+      secondaryGrid.on('change', ({ id, field, previous, value }) => {
+        logEvent(`Instance 2 diubah: ${id}.${field} (${String(previous)} -> ${String(value)})`)
+      })
+    }
+
+    mountPrimary(currentTheme)
+    mountSecondary(currentTheme)
+
+    themeSelect.addEventListener('change', () => {
+      currentTheme = themeSelect.value
+      document.documentElement.setAttribute('data-page-theme', currentTheme === 'dark' ? 'dark' : 'light')
+      mountPrimary(currentTheme)
+      mountSecondary(currentTheme)
+      logEvent(`Tema diubah ke: ${currentTheme}`)
+    })
+
+    destroyBtn.addEventListener('click', () => {
+      if (primaryGrid) {
+        primaryGrid.destroy()
+        primaryGrid = null
+        logEvent('Grid utama dibongkar.')
+      }
+    })
+
+    remountBtn.addEventListener('click', () => {
+      mountPrimary(currentTheme)
+      logEvent('Grid utama dipasang ulang.')
+    })
+  </script>
+</body>
+</html>

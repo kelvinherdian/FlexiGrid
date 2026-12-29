@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlexiGrid 0.1 · Demo Lokal</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page-bg: #f8fafc;
+      --page-surface: #ffffff;
+      --page-text: #172033;
+      --page-muted: #475569;
+      --page-line: #cbd5e1;
+      --page-accent: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page-bg: #0b1120;
+        --page-surface: #111827;
+        --page-text: #f8fafc;
+        --page-muted: #cbd5e1;
+        --page-line: #334155;
+        --page-accent: #93c5fd;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      background: var(--page-bg);
+      color: var(--page-text);
+    }
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    header {
+      border-bottom: 1px solid var(--page-line);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    p {
+      margin: 0;
+      color: var(--page-muted);
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    nav a {
+      display: block;
+      padding: 16px;
+      border: 1px solid var(--page-line);
+      border-radius: 6px;
+      background: var(--page-surface);
+      color: var(--page-text);
+      text-decoration: none;
+    }
+    nav a:hover,
+    nav a:focus-visible {
+      border-color: var(--page-accent);
+      outline: 2px solid var(--page-accent);
+      outline-offset: 1px;
+    }
+    .card-title {
+      display: block;
+      font-weight: 600;
+      color: var(--page-accent);
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      display: block;
+      font-size: 13px;
+      color: var(--page-muted);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--page-line);
+      font-size: 13px;
+      color: var(--page-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>FlexiGrid 0.1</h1>
+      <p>Pilih demo lokal untuk memeriksa mode lokal (ESM), script klasik (IIFE), dan mode API tiruan.</p>
+    </header>
+    <main>
+      <nav aria-label="Daftar demo FlexiGrid">
+        <ul>
+          <li>
+            <a href="./examples/local.html">
+              <span class="card-title">Demo Mode Lokal (ESM)</span>
+              <span class="card-desc">Dua instance independen, format IDR, edit sel, filter, sort, pagination, tema terang/gelap, dan destroy.</span>
+            </a>
+          </li>
+          <li>
+            <a href="./examples/iife.html">
+              <span class="card-title">Demo Script Klasik (IIFE)</span>
+              <span class="card-desc">Memuat dist/flexigrid.iife.js tanpa bundler atau CDN dengan konstruktor window.FlexiGrid.</span>
+            </a>
+          </li>
+          <li>
+            <a href="./examples/api.html">
+              <span class="card-title">Demo Mode API (Mock HTTP)</span>
+              <span class="card-desc">Simulasi latensi, validasi 422, izin 401/403, 404, 500, timeout, dan konflik versi 409 dari sesi kedua.</span>
+            </a>
+          </li>
+          <li>
+            <a href="./examples/v02.html">
+              <span class="card-title">Demo Fitur 0.2 (Tambah/Hapus, Reorder, Impor HTML)</span>
+              <span class="card-desc">Tambah baris baru, hapus baris dengan konfirmasi, drag urutan kolom, resize kolom, dan FlexiGrid.fromTable().</span>
+            </a>
+          </li>
+          <li>
+            <a href="./examples/v03.html">
+              <span class="card-title">Demo Fitur 0.3 (Copy/Paste Excel &amp; Ekspor CSV)</span>
+              <span class="card-desc">Seleksi rentang sel, salin/tempel TSV dari Excel dengan validasi &amp; batch Undo, serta ekspor CSV aman.</span>
+            </a>
+          </li>
+          <li>
+            <a href="./examples/v04.html">
+              <span class="card-title">Demo Formula Live, Format Kondisional &amp; Total</span>
+              <span class="card-desc">Kolom formula aman (Subtotal, PPN 11%, Grand Total) yang terhitung otomatis, highlight stok rendah, dan baris ringkasan Total.</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+    <footer>
+      Semua demo berjalan lokal tanpa koneksi eksternal atau database nyata.
+    </footer>
+  </div>
+</body>
+</html>

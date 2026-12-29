@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlexiGrid 0.4/0.5 · Formula Live, Format Kondisional &amp; Ringkasan Total</title>
+  <link rel="stylesheet" href="../dist/flexigrid.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f8fafc;
+      color: #172033;
+    }
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: #1d4ed8; font-weight: 500; }
+    .hint {
+      margin: 0;
+      color: #475569;
+    }
+    footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <h1>FlexiGrid · Formula Live &amp; Ringkasan Total</h1>
+      <nav aria-label="Navigasi demo">
+        <a href="../index.html">Beranda</a>
+        <a href="./local.html">Demo Lokal</a>
+        <a href="./v02.html">Demo 0.2</a>
+        <a href="./v03.html">Demo 0.3</a>
+        <a href="./api.html">Demo API</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="hint">
+        Ubah <strong>Harga satuan</strong> atau <strong>Jumlah</strong> (klik langsung lalu lepas) untuk melihat <strong>Subtotal</strong> (<code>price * qty</code>), <strong>PPN 11%</strong> (<code>ROUND(subtotal * 0.11, 0)</code>), <strong>Grand Total</strong> (<code>subtotal + tax</code>), dan baris <strong>Total</strong> di bawah ikut terhitung otomatis. Jumlah ≤ 5 disorot kuning, 0 disorot merah.
+      </p>
+      <div id="v04-grid" style="margin-top:12px"></div>
+    </main>
+
+    <footer>
+      Parser formula aman tanpa eval/Function dengan deteksi siklus dan batas langkah evaluasi sesuai SECURITY.md.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { FlexiGrid } from '../dist/flexigrid.js'
+
+    new FlexiGrid('#v04-grid', {
+      label: 'Rekap pembelian produk',
+      theme: 'light',
+      allowAdd: true,
+      allowDelete: true,
+      allowExport: true,
+      columns: [
+        { field: 'id', title: 'Kode', type: 'text' },
+        { field: 'name', title: 'Nama produk', type: 'text', editable: true, required: true },
+        { field: 'price', title: 'Harga satuan', type: 'currency', currency: 'IDR', editable: true, min: 0, required: true },
+        {
+          field: 'qty',
+          title: 'Jumlah',
+          type: 'number',
+          editable: true,
+          min: 0,
+          required: true,
+          summary: 'sum',
+          highlight: (v) => {
+            if (typeof v !== 'number') return null
+            if (v === 0) return 'danger'
+            if (v <= 5) return 'warning'
+            return 'success'
+          },
+        },
+        {
+          field: 'subtotal',
+          title: 'Subtotal',
+          type: 'currency',
+          currency: 'IDR',
+          formula: 'price * qty',
+          summary: 'sum',
+        },
+        {
+          field: 'tax',
+          title: 'PPN 11%',
+          type: 'currency',
+          currency: 'IDR',
+          formula: 'ROUND(subtotal * 0.11, 0)',
+          summary: 'sum',
+        },
+        {
+          field: 'grandTotal',
+          title: 'Grand Total',
+          type: 'currency',
+          currency: 'IDR',
+          formula: 'subtotal + tax',
+          summary: 'sum',
+        },
+      ],
+      data: [
+        { id: 'P-01', name: 'Kertas A4', price: 65000, qty: 10 },
+        { id: 'P-02', name: 'Tinta hitam', price: 120000, qty: 4 },
+        { id: 'P-03', name: 'Pulpen gel biru', price: 18000, qty: 0 },
+      ],
+    })
+  </script>
+</body>
+</html>
