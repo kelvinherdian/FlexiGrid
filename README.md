@@ -1,5 +1,8 @@
 # FlexiGrid
 
+[![CI](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml/badge.svg)](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Lightweight, zero-dependency, Excel-style editable data grid written in strict TypeScript for vanilla HTML and Laravel Blade applications.
 
 ## Overview
