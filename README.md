@@ -5,6 +5,7 @@
 **Lightweight, zero-dependency, Excel-style editable data grid for vanilla HTML and Laravel Blade.**
 
 [![CI](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml/badge.svg)](https://github.com/kelvinherdian/FlexiGrid/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0EA5E9?logo=githubpages&logoColor=white)](https://kelvinherdian.github.io/FlexiGrid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-16A34A.svg)](#technical-stack--architecture)
 [![ESM Gzip](https://img.shields.io/badge/ESM%20Gzip-24.95%20KiB-0F172A.svg)](#measured-bundle-sizes--benchmark)
@@ -16,7 +17,7 @@
 ![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?logo=eslint&logoColor=white)
 ![Laravel Blade](https://img.shields.io/badge/Laravel-Blade%20Ready-FF2D20?logo=laravel&logoColor=white)
 
-[Quick Start](#quick-start) · [Public API](#public-api) · [HTTP & Laravel](#http--laravel-blade-integration) · [Benchmarks](#measured-bundle-sizes--benchmark)
+[Live Demo](https://kelvinherdian.github.io/FlexiGrid/) · [Quick Start](#quick-start) · [Public API](#public-api) · [HTTP & Laravel](#http--laravel-blade-integration) · [Benchmarks](#measured-bundle-sizes--benchmark)
 
 </div>
 
